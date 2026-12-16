@@ -8,18 +8,25 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className="text-center py-20 text-foreground transition-all duration-300">
-        <p>Proyecto no encontrado.</p>
-        <Link to="/" className="text-foreground transition-all duration-300 underline mt-4 block">&larr; Volver al inicio</Link>
+      <div className="bg-background text-foreground min-h-screen">
+        <Header />
+        <main className="container mx-auto flex flex-col items-center gap-6 px-4 py-20 text-center">
+          <p className="text-lg">Proyecto no encontrado.</p>
+          <div className="ds-botonera justify-center">
+            <Link to="/" className="ds-btn ds-btn-primary">Volver al inicio</Link>
+          </div>
+        </main>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="bg-background text-foreground min-h-screen">
       <Header />
       <main className="container mx-auto flex flex-col px-4 py-12">
-        <Link to="/" className="text-foreground hover:opacity-80 transition-all duration-300 mb-8 inline-block max-w-fit">&larr; Volver a todos los proyectos</Link>
+        <div className="ds-botonera mb-8">
+          <Link to="/" className="ds-btn ds-btn-ghost ds-btn--compacto">Volver a los proyectos</Link>
+        </div>
         <h1 className="text-4xl md:text-5xl font-black mb-12 text-foreground transition-all duration-300">{project.title}</h1>
         <div className="bg-foreground rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row gap-12">
           {/* Columna izquierda */}
@@ -32,7 +39,7 @@ export default function ProjectDetail() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-background text-foreground hover:opacity-90 font-bold py-4 px-8 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                className="ds-btn ds-btn-primary"
               >
                 Ver sitio en vivo
               </a>

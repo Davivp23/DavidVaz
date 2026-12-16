@@ -68,3 +68,61 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* Botones de páginas públicas: píldoras. Una sola primaria por pantalla. */
+@layer components {
+    .ds-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.75rem;
+        border-radius: 9999px;
+        border: 1px solid transparent;
+        font-weight: var(--peso-texto);
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+    }
+
+    .ds-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .ds-btn:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .ds-btn-primary {
+        background: linear-gradient(135deg, var(--color-background), color-mix(in srgb, var(--color-background) 80%, var(--color-blanco-roto)));
+        color: var(--color-foreground);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--color-azul-oscuro) 25%, transparent);
+    }
+
+    .ds-btn-primary:hover {
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--color-azul-oscuro) 30%, transparent);
+    }
+
+    .ds-btn-ghost {
+        background: transparent;
+        color: var(--color-foreground);
+        border-color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+    }
+
+    .ds-btn-ghost:hover {
+        border-color: var(--color-foreground);
+    }
+
+    .ds-btn--compacto {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .ds-botonera {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
