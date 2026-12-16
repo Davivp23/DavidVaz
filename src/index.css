@@ -1,10 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
-@layer base {
+/* Paleta: los únicos colores escritos a mano del proyecto. */
+:root {
+    --color-azul-oscuro: #1e3653;
+    --color-azul-grisaceo: #bccad1;
+    --color-blanco-roto: #f0ede9;
 
+    /* Tokens de uso (cambian con el tema). */
+    --color-foreground: var(--color-azul-oscuro);
+    --color-background: var(--color-azul-grisaceo);
+    --color-contraste: var(--color-azul-grisaceo);
+    --color-texto-secundario: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+    --color-borde-suave: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+
+    /* Pesos permitidos: solo 400, 700 y 900. */
+    --peso-suave: 400;
+    --peso-texto: 700;
+    --peso-fuerte: 900;
+}
+
+.dark {
+    --color-foreground: var(--color-azul-grisaceo);
+    --color-background: var(--color-azul-oscuro);
+    --color-contraste: var(--color-azul-oscuro);
+}
+
+@theme inline {
+    --color-background: var(--color-background);
+    --color-foreground: var(--color-foreground);
+    --color-contraste: var(--color-contraste);
+    --color-texto-secundario: var(--color-texto-secundario);
+    --color-borde-suave: var(--color-borde-suave);
+    --color-blanco-roto: var(--color-blanco-roto);
+    --color-azul-oscuro: var(--color-azul-oscuro);
+    --color-azul-grisaceo: var(--color-azul-grisaceo);
+    --font-weight-normal: var(--peso-suave);
+    --font-weight-bold: var(--peso-texto);
+    --font-weight-black: var(--peso-fuerte);
+}
+
+@layer base {
     html,
     body {
         font-family: 'Outfit', sans-serif;
@@ -15,35 +53,6 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
+        border-color: var(--color-borde-suave);
     }
-}
-
-@layer utilities {
-    :root {
-        --color-foreground: #1e3653;
-        --color-background: #bccad1;
-        --color-contraste: #bccad1;
-        --color-blanco-roto: #f0ede9;
-        --color-azul-oscuro: #1e3653;
-        --color-azul-grisaceo: #bccad1;
-    }
-}
-
-@layer utilities {
-    .dark {
-        --color-foreground: #bccad1;
-        --color-background: #1e3653;
-        --color-contraste: #1e3653;
-    }
-}
-
-@theme {
-    --color-background: var(--color-background);
-    --color-foreground: var(--color-foreground);
-    --color-contraste: var(--color-contraste);
-    --color-contraste-inverso: var(--color-contraste-inverso);
-    --color-blanco-roto: var(--color-blanco-roto);
-    --color-azul-oscuro: var(--color-azul-oscuro);
-    --color-azul-grisaceo: var(--color-azul-grisaceo);
 }

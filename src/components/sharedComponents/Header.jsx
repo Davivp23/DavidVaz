@@ -17,13 +17,13 @@ export default function Header() {
         <nav className="hidden md:flex items-center space-x-6">
           <Link
             to={'/'}
-            className="text-sm font-medium hover:opacity-80 text-contraste transition-all duration-300 relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-contraste after:transition-all hover:after:w-full"
+            className="text-sm font-normal hover:opacity-80 text-contraste transition-all duration-300 relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-contraste after:transition-all hover:after:w-full"
           >
             Portafolio
           </Link>
           <Link
             to={'/cv'}
-            className="text-sm font-medium hover:opacity-80 text-contraste transition-all duration-300 relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-contraste after:transition-all hover:after:w-full"
+            className="text-sm font-normal hover:opacity-80 text-contraste transition-all duration-300 relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-contraste after:transition-all hover:after:w-full"
           >
             Currículum
           </Link>

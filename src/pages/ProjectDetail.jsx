@@ -20,7 +20,7 @@ export default function ProjectDetail() {
       <Header />
       <main className="container mx-auto flex flex-col px-4 py-12">
         <Link to="/" className="text-foreground hover:opacity-80 transition-all duration-300 mb-8 inline-block max-w-fit">&larr; Volver a todos los proyectos</Link>
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-12 text-foreground transition-all duration-300">{project.title}</h1>
+        <h1 className="text-4xl md:text-5xl font-black mb-12 text-foreground transition-all duration-300">{project.title}</h1>
         <div className="bg-foreground rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row gap-12">
           {/* Columna izquierda */}
           <div className="md:w-1/2 w-full flex flex-col">
