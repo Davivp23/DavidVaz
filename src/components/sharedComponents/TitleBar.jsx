@@ -1,14 +1,15 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 
-const TitleBar = ({ children }) => {
-    return (
-        <div className="flex items-center mb-6 relative group">
-            <div className="absolute left-0 w-1.5 h-full bg-foreground rounded-full transform origin-top transition-transform duration-300 group-hover:scale-y-110"></div>
-            <div className="pl-6 w-full">
-                {children}
-            </div>
-        </div>
-    );
-};
-
-export default TitleBar;
+// Título de sección: entra desde la izquierda, sin franja ni subrayado.
+export default function TitleBar({ children }) {
+  return (
+    <motion.div
+      className="mb-6 px-2"
+      initial={{ opacity: 0, x: -24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
+  );
+}

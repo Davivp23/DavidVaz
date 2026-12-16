@@ -1,4 +1,3 @@
-import React from 'react';
 import TitleBar from '../sharedComponents/TitleBar';
 import { motion } from 'framer-motion';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import Header from '../components/sharedComponents/Header';
 import { motion } from 'framer-motion';
 
@@ -41,24 +40,24 @@ export default function CV() {
                             <motion.section variants={itemVariants} className="bg-foreground rounded-3xl p-8 shadow-sm border border-transparent hover:border-contraste/50 hover:shadow-xl transition-all duration-500 flex-1">
                                 <h2 className="text-2xl font-bold mb-6 text-contraste">Formación académica</h2>
                                 <div className="mb-6">
-                                    <h3 className="text-xl font-semibold text-contraste">Ciclo formativo de grado superior (DAW)</h3>
+                                    <h3 className="text-xl font-bold text-contraste">Ciclo formativo de grado superior (DAW)</h3>
                                     <p className="text-contraste/80">Universitat Oberta de Catalunya (UOC) - 2/2025-Presente</p>
                                 </div>
                                 <div className="mb-6">
-                                    <h3 className="text-xl font-semibold text-contraste">Ingeniería en telecomunicaciones</h3>
+                                    <h3 className="text-xl font-bold text-contraste">Ingeniería en telecomunicaciones</h3>
                                     <p className="text-contraste/80">Universitat Politècnica de Catalunya (UPC) - 9/2022-1/2025</p>
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-contraste">Bachillerato científico-tecnológico</h3>
+                                    <h3 className="text-xl font-bold text-contraste">Bachillerato científico-tecnológico</h3>
                                     <p className="text-contraste/80">Institut Frederic Mompou - 9/2020-6/2022</p>
                                 </div>
                             </motion.section>
 
-                            {/* Experiencia Profesional */}
+                            {/* Experiencia profesional */}
                             <motion.section variants={itemVariants} className="bg-foreground rounded-3xl p-8 shadow-sm border border-transparent hover:border-contraste/50 hover:shadow-xl transition-all duration-500 flex-1">
                                 <h2 className="text-2xl font-bold mb-6 text-contraste">Experiencia profesional</h2>
                                 <div className="mb-6">
-                                    <h3 className="text-xl font-semibold text-contraste">Desarrollador Freelance - 2025</h3>
+                                    <h3 className="text-xl font-bold text-contraste">Desarrollador freelance (2025)</h3>
                                     <p className="text-contraste/80 mt-2 mb-1"><strong>Autohorario</strong></p>
                                     <ul className="text-contraste/80 list-disc list-inside">
                                         <li>Creación de una web app para la gestión de horarios</li>
@@ -66,11 +65,11 @@ export default function CV() {
                                     </ul>
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-contraste">Trabajos con contrato</h3>
+                                    <h3 className="text-xl font-bold text-contraste">Trabajos con contrato</h3>
                                     <p className="text-contraste/80 mt-2 mb-1"><strong>Frutería Cal Maimó</strong></p>
                                     <ul className="text-contraste/80 list-disc list-inside">
                                         <li>Desarrollo de una web app para gestionar caducidades, stock y futuros pedidos</li>
-                                        <li>Atención al público y resposición de productos</li>
+                                        <li>Atención al público y reposición de productos</li>
                                     </ul>
                                 </div>
                             </motion.section>
@@ -80,7 +79,7 @@ export default function CV() {
                         <div className="flex flex-col gap-8">
                             {/* Lenguajes */}
                             <motion.section variants={itemVariants} className="bg-foreground rounded-3xl p-8 shadow-sm border border-transparent hover:border-contraste/50 hover:shadow-xl transition-all duration-500 flex-1">
-                                <h2 className="text-2xl font-bold mb-6 text-contraste">Lenguajes y Tecnologías</h2>
+                                <h2 className="text-2xl font-bold mb-6 text-contraste">Lenguajes y tecnologías</h2>
                                 <ul className="text-contraste/90 space-y-4 text-lg">
                                     <li><strong>Web:</strong> HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS</li>
                                     <li><strong>BBDD:</strong> SQL, Supabase</li>

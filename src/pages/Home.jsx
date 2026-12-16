@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Header from '../components/sharedComponents/Header';
 import About from '../components/homeComponents/About';
 import Projects from '../components/homeComponents/Projects';
@@ -76,7 +76,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-foreground transition-all duration-300">Proyectos</h2>
         </TitleBar>
         <p className="text-lg leading-relaxed text-foreground transition-all duration-300 max-w-2xl px-2 opacity-90">
-          Scrollea para ver una demo de cada proyecto, o pulsa en uno para más información.
+          Desplázate para ver una demo de cada proyecto o pulsa en uno para más información.
         </p>
         <div className="w-full h-auto flex flex-row">
           <div className="md:w-1/2 w-full">

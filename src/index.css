@@ -1,10 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
-@layer base {
+/* Paleta: los únicos colores escritos a mano del proyecto. */
+:root {
+    --color-azul-oscuro: #1e3653;
+    --color-azul-grisaceo: #bccad1;
+    --color-blanco-roto: #f0ede9;
 
+    /* Tokens de uso (cambian con el tema). */
+    --color-foreground: var(--color-azul-oscuro);
+    --color-background: var(--color-azul-grisaceo);
+    --color-contraste: var(--color-azul-grisaceo);
+    --color-texto-secundario: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+    --color-borde-suave: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+
+    /* Pesos permitidos: solo 400, 700 y 900. */
+    --peso-suave: 400;
+    --peso-texto: 700;
+    --peso-fuerte: 900;
+}
+
+.dark {
+    --color-foreground: var(--color-azul-grisaceo);
+    --color-background: var(--color-azul-oscuro);
+    --color-contraste: var(--color-azul-oscuro);
+}
+
+@theme inline {
+    --color-background: var(--color-background);
+    --color-foreground: var(--color-foreground);
+    --color-contraste: var(--color-contraste);
+    --color-texto-secundario: var(--color-texto-secundario);
+    --color-borde-suave: var(--color-borde-suave);
+    --color-blanco-roto: var(--color-blanco-roto);
+    --color-azul-oscuro: var(--color-azul-oscuro);
+    --color-azul-grisaceo: var(--color-azul-grisaceo);
+    --font-weight-normal: var(--peso-suave);
+    --font-weight-bold: var(--peso-texto);
+    --font-weight-black: var(--peso-fuerte);
+}
+
+@layer base {
     html,
     body {
         font-family: 'Outfit', sans-serif;
@@ -15,35 +53,76 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
+        border-color: var(--color-borde-suave);
     }
 }
 
-@layer utilities {
-    :root {
-        --color-foreground: #1e3653;
-        --color-background: #bccad1;
-        --color-contraste: #bccad1;
-        --color-blanco-roto: #f0ede9;
-        --color-azul-oscuro: #1e3653;
-        --color-azul-grisaceo: #bccad1;
+/* Respetar a quien pide menos movimiento: todo cambia al momento. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 
-@layer utilities {
-    .dark {
-        --color-foreground: #bccad1;
-        --color-background: #1e3653;
-        --color-contraste: #1e3653;
+/* Botones de páginas públicas: píldoras. Una sola primaria por pantalla. */
+@layer components {
+    .ds-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.75rem;
+        border-radius: 9999px;
+        border: 1px solid transparent;
+        font-weight: var(--peso-texto);
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
     }
-}
 
-@theme {
-    --color-background: var(--color-background);
-    --color-foreground: var(--color-foreground);
-    --color-contraste: var(--color-contraste);
-    --color-contraste-inverso: var(--color-contraste-inverso);
-    --color-blanco-roto: var(--color-blanco-roto);
-    --color-azul-oscuro: var(--color-azul-oscuro);
-    --color-azul-grisaceo: var(--color-azul-grisaceo);
+    .ds-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .ds-btn:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .ds-btn-primary {
+        background: linear-gradient(135deg, var(--color-background), color-mix(in srgb, var(--color-background) 80%, var(--color-blanco-roto)));
+        color: var(--color-foreground);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--color-azul-oscuro) 25%, transparent);
+    }
+
+    .ds-btn-primary:hover {
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--color-azul-oscuro) 30%, transparent);
+    }
+
+    .ds-btn-ghost {
+        background: transparent;
+        color: var(--color-foreground);
+        border-color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+    }
+
+    .ds-btn-ghost:hover {
+        border-color: var(--color-foreground);
+    }
+
+    .ds-btn--compacto {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .ds-botonera {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
 }

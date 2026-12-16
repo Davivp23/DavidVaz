@@ -1,13 +1,11 @@
-import React, { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import projects from '../../data/projects';
-import TitleBar from '../sharedComponents/TitleBar';
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 
-const Projects = forwardRef(({ onHover }, ref) => {
+export default function Projects({ onHover }) {
   return (
-    <section ref={ref} className="py-4">
+    <section className="py-4">
       <div className="flex flex-col">
         {projects.map((project, index) => (
           <motion.div
@@ -22,7 +20,7 @@ const Projects = forwardRef(({ onHover }, ref) => {
               onMouseEnter={() => onHover(project)}
               className="mb-8 md:mb-[80vh] group flex flex-col justify-between p-8 bg-foreground rounded-3xl shadow-sm border border-transparent hover:border-contraste/50 hover:shadow-xl transition-all duration-500 hover:-translate-y-1 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-duration-300 transform translate-x-4 group-hover:translate-x-0">
+              <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-4 group-hover:translate-x-0">
                 <ChevronRight className="w-8 h-8 text-contraste" />
               </div>
               <h3 className="text-2xl font-bold text-contraste mb-4 transition-all duration-300 group-hover:opacity-80">
@@ -44,6 +42,5 @@ const Projects = forwardRef(({ onHover }, ref) => {
       </div>
     </section>
   );
-});
+}
 
-export default Projects;

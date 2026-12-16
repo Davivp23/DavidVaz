@@ -22,7 +22,7 @@ const babyProjects = [
   },
   {
     id: 'generador',
-    title: 'Generador Lineal',
+    title: 'Generador lineal',
     description: 'Una pequeña aplicación web para elegir variables a la hora de crear el generador lineal óptimo.',
     image: 'https://pbs.twimg.com/media/GvXhVn0WkAAdDw3?format=png&name=900x900',
     technologies: ['Python', 'streamlit', 'matplotlib'],
