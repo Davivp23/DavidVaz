@@ -8,16 +8,6 @@ export default function ProjectPreview({ project }) {
     // Verifica si el componente está embebido en un iframe
     if (window.self !== window.top) {
       setIsEmbedded(true);
-
-      // Preload el proyecto lento
-      // const slowProject = {
-      //   id: 'generador',
-      //   url: 'https://generadorlineal.onrender.com',
-      // };
-
-      return () => {
-        document.body.removeChild(iframe);
-      };
     }
   }, []);
   const asciiArt = String.raw`Mejor lo dejamos aquí, ¿no?`
