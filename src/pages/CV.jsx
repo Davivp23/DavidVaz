@@ -1,4 +1,3 @@
-import React from 'react';
 import Header from '../components/sharedComponents/Header';
 import { motion } from 'framer-motion';
 

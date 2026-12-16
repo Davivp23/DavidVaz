@@ -1,13 +1,11 @@
-import React, { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import projects from '../../data/projects';
-import TitleBar from '../sharedComponents/TitleBar';
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 
-const Projects = forwardRef(({ onHover }, ref) => {
+export default function Projects({ onHover }) {
   return (
-    <section ref={ref} className="py-4">
+    <section className="py-4">
       <div className="flex flex-col">
         {projects.map((project, index) => (
           <motion.div
@@ -44,6 +42,5 @@ const Projects = forwardRef(({ onHover }, ref) => {
       </div>
     </section>
   );
-});
+}
 
-export default Projects;

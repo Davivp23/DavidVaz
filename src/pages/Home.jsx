@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Header from '../components/sharedComponents/Header';
 import About from '../components/homeComponents/About';
 import Projects from '../components/homeComponents/Projects';

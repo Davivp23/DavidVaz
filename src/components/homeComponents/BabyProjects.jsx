@@ -1,11 +1,10 @@
-import React, { useState, forwardRef } from 'react';
 import projects from '../../data/babyProjects';
 import TitleBar from '../sharedComponents/TitleBar';
 import { motion } from 'framer-motion';
 
-const BabyProjects = forwardRef((props, ref) => {
+export default function BabyProjects() {
   return (
-    <section ref={ref} className="py-12">
+    <section className="py-12">
       <div className="w-1/2">
         <TitleBar>
           <h2 className="text-3xl font-bold text-foreground transition-all duration-300">Proyectos pequeños</h2>
@@ -48,6 +47,5 @@ const BabyProjects = forwardRef((props, ref) => {
       </div>
     </section>
   );
-});
+}
 
-export default BabyProjects;
