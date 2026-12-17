@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import projects from '../../data/projects';
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function Projects({ onHover }) {
   return (
@@ -18,24 +18,20 @@ export default function Projects({ onHover }) {
             <Link
               to={`/proyecto/${project.id}`}
               onMouseEnter={() => onHover(project)}
-              className="mb-8 md:mb-[80vh] group flex flex-col justify-between p-8 bg-foreground rounded-3xl shadow-sm border border-transparent hover:border-contraste/50 hover:shadow-xl transition-all duration-500 hover:-translate-y-1 relative overflow-hidden"
+              onFocus={() => onHover(project)}
+              className="mb-8 md:mb-[55vh] group flex flex-col p-8 bg-foreground rounded-3xl border border-transparent hover:border-contraste/40 transition-all duration-500 hover:-translate-y-1 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-4 group-hover:translate-x-0">
-                <ChevronRight className="w-8 h-8 text-contraste" />
-              </div>
-              <h3 className="text-2xl font-bold text-contraste mb-4 transition-all duration-300 group-hover:opacity-80">
-                {project.title}
-              </h3>
-              <p className="text-base text-contraste mb-6 max-w-lg transition-all duration-300 opacity-90 leading-relaxed">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map(tech => (
-                  <span key={tech} className="px-3 py-1 bg-background text-foreground text-xs font-bold tracking-wide rounded-full">
-                    {tech}
-                  </span>
+              <h3 className="text-2xl font-bold text-contraste mb-3">{project.title}</h3>
+              <p className="text-base text-contraste/85 mb-6 max-w-lg leading-relaxed">{project.description}</p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="chip-tec">{tech}</span>
                 ))}
               </div>
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-contraste">
+                Ver proyecto
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </Link>
           </motion.div>
         ))}
@@ -43,4 +39,3 @@ export default function Projects({ onHover }) {
     </section>
   );
 }
-

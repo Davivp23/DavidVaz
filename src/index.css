@@ -8,11 +8,13 @@
     --color-azul-oscuro: #1e3653;
     --color-azul-grisaceo: #bccad1;
     --color-blanco-roto: #f0ede9;
+    --color-azul-noche: #13233a;
 
     /* Tokens de uso (cambian con el tema). */
     --color-foreground: var(--color-azul-oscuro);
-    --color-background: var(--color-azul-grisaceo);
+    --color-background: var(--color-blanco-roto);
     --color-contraste: var(--color-azul-grisaceo);
+    --color-chip: color-mix(in srgb, var(--color-contraste) 14%, transparent);
     --color-texto-secundario: color-mix(in srgb, var(--color-foreground) 75%, transparent);
     --color-borde-suave: color-mix(in srgb, var(--color-foreground) 14%, transparent);
 
@@ -24,7 +26,7 @@
 
 .dark {
     --color-foreground: var(--color-azul-grisaceo);
-    --color-background: var(--color-azul-oscuro);
+    --color-background: var(--color-azul-noche);
     --color-contraste: var(--color-azul-oscuro);
 }
 
@@ -34,6 +36,8 @@
     --color-contraste: var(--color-contraste);
     --color-texto-secundario: var(--color-texto-secundario);
     --color-borde-suave: var(--color-borde-suave);
+    --color-chip: var(--color-chip);
+    --color-azul-noche: var(--color-azul-noche);
     --color-blanco-roto: var(--color-blanco-roto);
     --color-azul-oscuro: var(--color-azul-oscuro);
     --color-azul-grisaceo: var(--color-azul-grisaceo);
@@ -46,6 +50,9 @@
     html,
     body {
         font-family: 'Outfit', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+        scroll-behavior: smooth;
     }
 
     *,
@@ -83,11 +90,11 @@
         line-height: 1.2;
         text-decoration: none;
         cursor: pointer;
-        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+        transition: opacity 0.2s, border-color 0.2s;
     }
 
     .ds-btn:hover {
-        transform: translateY(-2px);
+        opacity: 0.85;
     }
 
     .ds-btn:focus-visible {
@@ -96,13 +103,14 @@
     }
 
     .ds-btn-primary {
-        background: linear-gradient(135deg, var(--color-background), color-mix(in srgb, var(--color-background) 80%, var(--color-blanco-roto)));
-        color: var(--color-foreground);
-        box-shadow: 0 4px 12px color-mix(in srgb, var(--color-azul-oscuro) 25%, transparent);
+        background: var(--color-foreground);
+        color: var(--color-background);
     }
 
-    .ds-btn-primary:hover {
-        box-shadow: 0 8px 20px color-mix(in srgb, var(--color-azul-oscuro) 30%, transparent);
+    /* Sobre una tarjeta (fondo del color de texto), el principal se invierte. */
+    .ds-btn-primary.ds-btn--sobre-tarjeta {
+        background: var(--color-contraste);
+        color: var(--color-foreground);
     }
 
     .ds-btn-ghost {
@@ -124,5 +132,29 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.75rem;
+    }
+}
+
+/* Etiquetas de tecnología: texto suave con borde fino, sin relleno de color. */
+@layer components {
+    .chip-tec {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        border: 1px solid color-mix(in srgb, var(--color-contraste) 30%, transparent);
+        background: var(--color-chip);
+        color: var(--color-contraste);
+        font-size: 0.75rem;
+        font-weight: var(--peso-texto);
+        letter-spacing: 0.02em;
+    }
+
+    .antetitulo {
+        font-size: 0.8rem;
+        font-weight: var(--peso-texto);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-texto-secundario);
     }
 }
