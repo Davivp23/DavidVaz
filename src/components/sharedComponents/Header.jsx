@@ -1,23 +1,24 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../../Theme';
+import { useIdioma } from '../../i18n';
+import { urlCorreo } from '../../i18n/correo';
 import { Github, Mail, Sun, Moon, Menu, X } from 'lucide-react';
 
 const claseEnlace =
   'text-sm font-normal hover:opacity-80 text-contraste transition-all duration-300 relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-contraste after:transition-all hover:after:w-full';
 const claseIcono =
   'p-2 hover:bg-background/10 rounded-full text-contraste transition-all duration-300 hover:scale-110';
-const urlCorreo =
-  'https://mail.google.com/mail/?view=cm&fs=1&to=davivp23@vivaldi.net&su=Contacto%20desde%20el%20portafolio&body=Hola%20David,';
 
 function Enlaces({ alPulsar }) {
+  const { t } = useIdioma();
   return (
     <>
       <Link to="/" className={claseEnlace} onClick={alPulsar}>
-        Portafolio
+        {t.nav.portafolio}
       </Link>
       <Link to="/cv" className={claseEnlace} onClick={alPulsar}>
-        Currículum
+        {t.nav.cv}
       </Link>
     </>
   );
@@ -25,21 +26,31 @@ function Enlaces({ alPulsar }) {
 
 function Iconos() {
   const { darkM, setDarkM } = useTheme();
+  const { idioma, setIdioma, t } = useIdioma();
   return (
     <div className="flex items-center gap-2">
       <a href="https://github.com/Davivp23/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={claseIcono}>
         <Github className="w-5 h-5" />
       </a>
-      <a href={urlCorreo} target="_blank" rel="noopener noreferrer" aria-label="Enviar correo" className={claseIcono}>
+      <a href={urlCorreo(t)} target="_blank" rel="noopener noreferrer" aria-label={t.nav.correo} className={claseIcono}>
         <Mail className="w-5 h-5" />
       </a>
       <button
         type="button"
         onClick={() => setDarkM(!darkM)}
-        aria-label={darkM ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+        aria-label={darkM ? t.nav.temaClaro : t.nav.temaOscuro}
         className={claseIcono}
       >
         {darkM ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setIdioma(idioma === 'es' ? 'en' : 'es')}
+        aria-label={t.nav.cambiarIdioma}
+        lang={idioma === 'es' ? 'en' : 'es'}
+        className={`${claseIcono} text-sm font-bold w-9 h-9 flex items-center justify-center`}
+      >
+        {idioma === 'es' ? 'EN' : 'ES'}
       </button>
     </div>
   );
@@ -47,6 +58,7 @@ function Iconos() {
 
 export default function Header() {
   const [abierto, setAbierto] = useState(false);
+  const { t } = useIdioma();
   const cerrar = () => setAbierto(false);
 
   return (
@@ -64,7 +76,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setAbierto(!abierto)}
-          aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={abierto ? t.nav.cerrarMenu : t.nav.abrirMenu}
           aria-expanded={abierto}
           aria-controls="menu-movil"
           className={`md:hidden ${claseIcono}`}

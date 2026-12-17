@@ -1,12 +1,14 @@
 import projects from '../../data/babyProjects';
 import TitleBar from '../sharedComponents/TitleBar';
 import { motion } from 'framer-motion';
+import { useIdioma, traducir } from '../../i18n';
 
 export default function BabyProjects() {
+  const { idioma, t } = useIdioma();
   return (
     <section className="py-12">
       <TitleBar>
-        <h2 className="text-3xl md:text-4xl font-black">Otros proyectos</h2>
+        <h2 className="text-3xl md:text-4xl font-black">{t.home.otros}</h2>
       </TitleBar>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-2">
         {projects.map((project, index) => (
@@ -20,14 +22,14 @@ export default function BabyProjects() {
             <div className="aspect-video w-full overflow-hidden bg-background">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={traducir(project.title, idioma)}
                 className={`w-full h-full transition-transform duration-500 hover:scale-105 ${project.imageFit === 'top' ? 'object-cover object-top' : 'object-cover'}`}
               />
             </div>
             <div className="p-8 flex flex-col flex-grow justify-between">
               <div>
-                <h3 className="text-xl font-bold text-contraste mb-3">{project.title}</h3>
-                <p className="text-base text-contraste/85 mb-6 whitespace-pre-line leading-relaxed">{project.description}</p>
+                <h3 className="text-xl font-bold text-contraste mb-3">{traducir(project.title, idioma)}</h3>
+                <p className="text-base text-contraste/85 mb-6 whitespace-pre-line leading-relaxed">{traducir(project.description, idioma)}</p>
               </div>
               <div className="flex flex-wrap gap-2 mt-auto">
                 {project.technologies.map((tech) => (
