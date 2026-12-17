@@ -29,7 +29,7 @@ export default function CV() {
                         <h2 className="text-3xl font-bold mb-6 text-contraste">Sobre mí</h2>
                         <p className="text-lg opacity-90 text-contraste leading-relaxed">
                             Soy David, empresario y desarrollador de software. Fundé DriveSync, un software de gestión para autoescuelas,
-                            y ahora construyo FactuSync, una plataforma de facturación conectada con Hacienda que también funciona como API.
+                            y FactuSync, una plataforma de facturación conectada con Hacienda que también funciona como API.
                             <br /><br />
                             Me gusta llevar los productos de principio a fin: hablar con los clientes, diseñar la solución y programarla.
                         </p>

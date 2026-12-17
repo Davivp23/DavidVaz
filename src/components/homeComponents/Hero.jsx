@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 const ahora = [
   'Dirigiendo DriveSync, software para autoescuelas',
-  'Construyendo FactuSync, facturación por API',
+  'Al frente de FactuSync, facturación por API',
   'Restaurando un Volkswagen Golf clásico',
 ];
 
