@@ -1,5 +1,14 @@
 const babyProjects = [
   {
+    id: 'factusync',
+    title: 'FactuSync',
+    description:
+      'Facturación asequible para pymes y SaaS pequeños, conectada con Hacienda. Funciona como programa y como API: un SaaS puede emitir sus propias facturas (por ejemplo, las de Stripe) y ofrecer facturación completa a sus usuarios con una integración sencilla.',
+    image: '/img/factusync.png',
+    imageFit: 'top',
+    technologies: ['React', 'Supabase', 'API REST', 'Hacienda'],
+  },
+  {
     id: 'TR',
     title: 'IA Análisis de células cancerígenas',
     description: 'Trabajo de fin de bachillerato en el que se utiliza una IA para analizar imágenes de células cancerígenas y determinar si son malignas o benignas según su dimensión fractal.',

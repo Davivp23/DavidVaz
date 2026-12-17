@@ -9,14 +9,6 @@ const projects = [
     technologies: ['React', 'Vite', 'TailwindCSS', 'TypeScript', 'Supabase', 'Cloudflare Workers'],
   },
   {
-    id: 'factusync',
-    title: 'FactuSync',
-    description:
-      'Facturación asequible para pymes y SaaS pequeños, conectada con Hacienda. Funciona como programa y como API: un SaaS puede emitir sus propias facturas (por ejemplo, las de Stripe) y ofrecer facturación completa a sus usuarios con una integración sencilla.',
-    image: '/img/factusync.png',
-    technologies: ['React', 'Supabase', 'API REST', 'Hacienda'],
-  },
-  {
     id: 'Homepage',
     title: 'Dashboard y homepage de mi servidor',
     description: 'La homepage de mi servidor: herramientas propias y el estado de los servicios en tiempo real.',
