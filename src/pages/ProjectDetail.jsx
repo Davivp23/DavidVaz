@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import projects from '../data/projects';
 import Header from '../components/sharedComponents/Header';
+import Footer from '../components/sharedComponents/Footer';
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -28,32 +29,38 @@ export default function ProjectDetail() {
           <Link to="/" className="ds-btn ds-btn-ghost ds-btn--compacto">Volver a los proyectos</Link>
         </div>
         <h1 className="text-4xl md:text-5xl font-black mb-12 text-foreground transition-all duration-300">{project.title}</h1>
-        <div className="bg-foreground rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row gap-12">
+        <div className="bg-foreground rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-12">
           {/* Columna izquierda */}
-          <div className="md:w-1/2 w-full flex flex-col">
-            <div className="mb-8 rounded-2xl overflow-hidden shadow-lg border border-contraste/20">
-              <img src={project.image} alt={`Captura de ${project.title}`} className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500" />
+          {(project.image || project.url) && (
+            <div className="md:w-1/2 w-full flex flex-col">
+              {project.image && (
+                <div className="mb-8 rounded-2xl overflow-hidden border border-contraste/20">
+                  <img src={project.image} alt={`Captura de ${project.title}`} className="w-full h-auto object-cover" />
+                </div>
+              )}
+              {project.url && (
+                <div className="flex justify-center">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ds-btn ds-btn-primary ds-btn--sobre-tarjeta"
+                  >
+                    Ver sitio en vivo
+                  </a>
+                </div>
+              )}
             </div>
-            <div className="flex justify-center">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ds-btn ds-btn-primary"
-              >
-                Ver sitio en vivo
-              </a>
-            </div>
-          </div>
+          )}
 
           {/* Columna derecha */}
-          <div className="md:w-1/2 w-full flex flex-col justify-center">
+          <div className={`${project.image || project.url ? 'md:w-1/2' : ''} w-full flex flex-col justify-center`}>
             <h2 className="text-2xl font-bold text-contraste mb-4">Acerca de este proyecto</h2>
             <p className="text-lg opacity-90 text-contraste leading-relaxed transition-all duration-300 mb-8">{project.description}</p>
             <h3 className="text-xl font-bold text-contraste mb-4">Tecnologías usadas</h3>
             <div className="flex flex-wrap gap-3">
               {project.technologies.map(tech => (
-                <span key={tech} className="px-4 py-2 bg-background text-foreground text-sm font-bold tracking-wide rounded-full">
+                <span key={tech} className="chip-tec">
                   {tech}
                 </span>
               ))}
@@ -61,6 +68,7 @@ export default function ProjectDetail() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

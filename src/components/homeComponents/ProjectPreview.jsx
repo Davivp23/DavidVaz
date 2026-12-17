@@ -20,10 +20,26 @@ export default function ProjectPreview({ project }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="w-full h-full md:h-full rounded-2xl hover:shadow-lg transition-transform duration-300 bg-foreground overflow-hidden"
+          className="w-full h-full flex flex-col rounded-2xl bg-foreground overflow-hidden border border-borde-suave"
         >
-          {isEmbedded && project.id === 'portafolio' ? (
-            <pre className="w-full h-full flex items-center justify-center text-foreground transition-all duration-300 text-xs md:text-xs font-mono p-4 text-center">
+          <div className="flex items-center gap-3 px-4 py-2.5 text-contraste">
+            <span aria-hidden="true" className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-contraste/40" />
+              <span className="h-2.5 w-2.5 rounded-full bg-contraste/40" />
+              <span className="h-2.5 w-2.5 rounded-full bg-contraste/40" />
+            </span>
+            <span className="text-sm font-bold truncate">Vista previa · {project.title}</span>
+          </div>
+          <div className="flex-1 min-h-0 bg-background">
+          {!project.url ? (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-6 p-8 text-center text-foreground">
+              {project.image && (
+                <img src={project.image} alt={`Captura de ${project.title}`} className="max-w-full max-h-[60%] rounded-xl border border-borde-suave" />
+              )}
+              <p className="text-texto-secundario">Producto privado.</p>
+            </div>
+          ) : isEmbedded && project.id === 'portafolio' ? (
+            <pre className="w-full h-full flex items-center justify-center text-foreground text-xs md:text-xs font-mono p-4 text-center">
               {asciiArt}
             </pre>
           ) : (
@@ -35,6 +51,7 @@ export default function ProjectPreview({ project }) {
               sandbox="allow-same-origin allow-scripts allow-popups"
             />
           )}
+          </div>
         </motion.div>
       ) : (
         <motion.div

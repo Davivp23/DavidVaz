@@ -14,18 +14,19 @@ describe.each(Object.entries(listas))('datos de %s', (_nombre, lista) => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('cada proyecto tiene título, descripción, imagen y tecnologías', () => {
+  it('cada proyecto tiene título, descripción y tecnologías', () => {
     for (const p of lista) {
       expect(p.title, p.id).toBeTruthy();
       expect(p.description, p.id).toBeTruthy();
-      expect(p.image, p.id).toBeTruthy();
       expect(Array.isArray(p.technologies) && p.technologies.length > 0, p.id).toBe(true);
     }
   });
 });
 
 describe('proyectos principales', () => {
-  it('cada uno tiene url para la vista previa', () => {
-    for (const p of projects) expect(p.url, p.id).toBeTruthy();
+  it('las url, si existen, son https o rutas locales', () => {
+    for (const p of projects) {
+      if (p.url) expect(p.url, p.id).toMatch(/^(https:\/\/|\/)/);
+    }
   });
 });

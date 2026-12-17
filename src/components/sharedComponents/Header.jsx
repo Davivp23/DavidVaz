@@ -50,7 +50,7 @@ export default function Header() {
   const cerrar = () => setAbierto(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-foreground shadow-md border-b border-background transition-all duration-300 rounded-b-xl">
+    <header className="sticky top-0 z-40 w-full bg-foreground border-b border-background transition-all duration-300 rounded-b-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link to="/" onClick={cerrar} className="pl-2 flex items-center gap-6 group">
           <span className="text-3xl font-bold text-contraste transition-all duration-300 group-hover:opacity-80">David Vaz</span>

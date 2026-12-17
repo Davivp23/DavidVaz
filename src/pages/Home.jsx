@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Header from '../components/sharedComponents/Header';
-import About from '../components/homeComponents/About';
+import Hero from '../components/homeComponents/Hero';
+import Footer from '../components/sharedComponents/Footer';
 import Projects from '../components/homeComponents/Projects';
 import ProjectPreview from '../components/homeComponents/ProjectPreview';
 import BabyProjects from '../components/homeComponents/BabyProjects';
@@ -63,38 +64,41 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="bg-background text-foreground min-h-screen font-sans">
+    <div className="bg-background text-foreground min-h-screen">
       <Header />
 
       <main className="container mx-auto px-4">
-        <About />
+        <Hero />
       </main>
+
       <section
+        id="proyectos"
         ref={sectionRef}
-        className="container mx-auto flex flex-col md:flex-col px-4 relative mb-20"
-      >        <TitleBar>
-          <h2 className="text-3xl font-bold text-foreground transition-all duration-300">Proyectos</h2>
+        className="container mx-auto flex flex-col px-4 relative mb-20 scroll-mt-20"
+      >
+        <TitleBar>
+          <h2 className="text-3xl md:text-4xl font-black">Proyectos</h2>
         </TitleBar>
-        <p className="text-lg leading-relaxed text-foreground transition-all duration-300 max-w-2xl px-2 opacity-90">
+        <p className="text-lg leading-relaxed text-texto-secundario max-w-2xl px-2 mb-4">
           Desplázate para ver una demo de cada proyecto o pulsa en uno para más información.
         </p>
-        <div className="w-full h-auto flex flex-row">
+        <div className="w-full h-auto flex flex-row gap-6">
           <div className="md:w-1/2 w-full">
             <Projects onHover={setHoveredProject} />
           </div>
-          <div
-            ref={rightColRef}
-            className="hidden md:flex md:w-1/2 h-screen"
-          >
-            <div className="w-full h-[80vh] p-4">
+          <div ref={rightColRef} className="hidden md:flex md:w-1/2 h-screen">
+            <div className="w-full h-[80vh] py-4">
               <ProjectPreview project={hoveredProject} />
             </div>
           </div>
         </div>
       </section>
+
       <main className="container mx-auto px-4">
         <BabyProjects />
       </main>
+
+      <Footer />
     </div>
   );
 }
