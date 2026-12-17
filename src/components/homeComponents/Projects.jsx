@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import projects from '../../data/projects';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, TriangleAlert } from 'lucide-react';
 
 export default function Projects({ onHover }) {
   return (
@@ -23,6 +23,12 @@ export default function Projects({ onHover }) {
             >
               <h3 className="text-2xl font-bold text-contraste mb-3">{project.title}</h3>
               <p className="text-base text-contraste/85 mb-6 max-w-lg leading-relaxed">{project.description}</p>
+              {project.aviso && (
+                <p className="flex items-center gap-2 text-sm font-bold text-contraste mb-4">
+                  <TriangleAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  {project.aviso}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.technologies.map((tech) => (
                   <span key={tech} className="chip-tec">{tech}</span>

@@ -17,6 +17,17 @@ const projects = [
     technologies: ['React', 'Vite', 'Docker', 'Caddy', 'API REST/POST', 'SocketIO'],
   },
   {
+    id: 'aft97',
+    title: 'AFT-97',
+    description:
+      'Simulador del Golf GT 1.6 AFT DGG de 1997 que reproduce cada pieza del coche real: motor, embrague, caja de cambios, suspensión, dirección y neumáticos. No es un juego de coches, sino una réplica 1:1 del vehículo, en tramos reales recreados a partir de GPS y datos del terreno y con volante con force feedback.',
+    url: 'https://aft97.pages.dev',
+    image: '/img/aft97.jpg',
+    aviso: 'Requiere un ordenador potente con WebGL 2.',
+    previewImagen: true,
+    technologies: ['JavaScript', 'WebGL 2', 'Web Audio', 'Gamepad API', 'Python'],
+  },
+  {
     id: 'portafolio',
     title: 'Este portafolio',
     description: 'Mi portafolio personal, con vista previa en directo de cada proyecto.',

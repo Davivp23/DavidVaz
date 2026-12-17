@@ -31,12 +31,12 @@ export default function ProjectPreview({ project }) {
             <span className="text-sm font-bold truncate">Vista previa · {project.title}</span>
           </div>
           <div className="flex-1 min-h-0 bg-background">
-          {!project.url ? (
+          {!project.url || project.previewImagen ? (
             <div className="w-full h-full flex flex-col items-center justify-center gap-6 p-8 text-center text-foreground">
               {project.image && (
                 <img src={project.image} alt={`Captura de ${project.title}`} className="max-w-full max-h-[60%] rounded-xl border border-borde-suave" />
               )}
-              <p className="text-texto-secundario">Producto privado.</p>
+              <p className="text-texto-secundario">{project.url ? 'Pulsa el proyecto para abrirlo.' : 'Producto privado.'}</p>
             </div>
           ) : isEmbedded && project.id === 'portafolio' ? (
             <pre className="w-full h-full flex items-center justify-center text-foreground text-xs md:text-xs font-mono p-4 text-center">
