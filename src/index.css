@@ -47,6 +47,17 @@
 }
 
 @layer base {
+    /* Selección con la paleta: invierte los colores del bloque donde está el texto. */
+    ::selection {
+        background-color: var(--color-foreground);
+        color: var(--color-background);
+    }
+
+    .bg-foreground ::selection {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+    }
+
     html,
     body {
         font-family: 'Outfit', sans-serif;
