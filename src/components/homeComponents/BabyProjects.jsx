@@ -21,7 +21,7 @@ export default function BabyProjects() {
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                className={`w-full h-full transition-transform duration-500 hover:scale-105 ${project.imageFit === 'top' ? 'object-cover object-top' : 'object-cover'}`}
               />
             </div>
             <div className="p-8 flex flex-col flex-grow justify-between">
