@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import projects from '../data/projects';
+import { TriangleAlert } from 'lucide-react';
 import Header from '../components/sharedComponents/Header';
 import Footer from '../components/sharedComponents/Footer';
 
@@ -37,6 +38,12 @@ export default function ProjectDetail() {
                 <div className="mb-8 rounded-2xl overflow-hidden border border-contraste/20">
                   <img src={project.image} alt={`Captura de ${project.title}`} className="w-full h-auto object-cover" />
                 </div>
+              )}
+              {project.aviso && (
+                <p className="flex items-center justify-center gap-2 text-sm font-bold text-contraste mb-4">
+                  <TriangleAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  {project.aviso}
+                </p>
               )}
               {project.url && (
                 <div className="flex justify-center">
