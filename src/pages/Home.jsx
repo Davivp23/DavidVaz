@@ -9,10 +9,12 @@ import projectsData from '../data/projects';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import TitleBar from '../components/sharedComponents/TitleBar';
+import { useIdioma } from '../i18n';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
+  const { t } = useIdioma();
   const [hoveredProject, setHoveredProject] = useState(projectsData[0]); // Empezamos con el primero
   const sectionRef = useRef(null);
   const rightColRef = useRef(null);
@@ -77,10 +79,10 @@ export default function Home() {
         className="container mx-auto flex flex-col px-4 relative mb-20 scroll-mt-20"
       >
         <TitleBar>
-          <h2 className="text-3xl md:text-4xl font-black">Proyectos</h2>
+          <h2 className="text-3xl md:text-4xl font-black">{t.home.proyectos}</h2>
         </TitleBar>
         <p className="text-lg leading-relaxed text-texto-secundario max-w-2xl px-2 mb-4">
-          Desplázate para ver una demo de cada proyecto o pulsa en uno para más información.
+          {t.home.ayuda}
         </p>
         <div className="w-full h-auto flex flex-row gap-6">
           <div className="md:w-1/2 w-full">

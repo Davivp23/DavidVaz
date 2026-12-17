@@ -30,3 +30,27 @@ describe('proyectos principales', () => {
     }
   });
 });
+
+import es from '../../src/i18n/es';
+import en from '../../src/i18n/en';
+
+const forma = (v) =>
+  Array.isArray(v) ? v.map(forma) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, forma(v[k])])) : typeof v;
+
+describe('traducciones', () => {
+  it('español e inglés tienen las mismas claves', () => {
+    expect(forma(en)).toEqual(forma(es));
+  });
+
+  it('los textos traducibles de los proyectos tienen es y en', () => {
+    for (const p of [...projects, ...babyProjects]) {
+      for (const campo of ['title', 'description', 'aviso']) {
+        const v = p[campo];
+        if (v && typeof v === 'object') {
+          expect(v.es, `${p.id}.${campo}`).toBeTruthy();
+          expect(v.en, `${p.id}.${campo}`).toBeTruthy();
+        }
+      }
+    }
+  });
+});
